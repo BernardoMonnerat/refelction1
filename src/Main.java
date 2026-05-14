@@ -45,8 +45,8 @@ public class Main {
 
                 case 3:
                     if (novoUsuario != null) {
-                        System.out.println("Usuário atual: " + novoUsuario);
-                        chamarMetodo(novoUsuario, "getMinhaLista");
+                        Object lista = chamarMetodo(novoUsuario, "getMinhaLista");
+                        System.out.println("Lista de usuários cadastrados: " + lista);
                     } else {
                         System.out.println("Nenhum usuário criado ainda.");
                     }
@@ -75,13 +75,16 @@ public class Main {
 
       public static Object chamarMetodo(Object obj, String nome, Object... parametros) throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
 
-          Class<?>[] tiposVariaveis = new Class[parametros.length];
-          for (int i = 0; i < parametros.length; i++) {
-              tiposVariaveis[i] = parametros[i].getClass();
+          Method[] metodos = obj.getClass().getDeclaredMethods();
+          for (Method m : metodos){
+              if(m.getName().equalsIgnoreCase(nome) && m.getParameterCount() == parametros.length){
+                  m.setAccessible(true);
+                  return m.invoke(obj, parametros);
+              }
           }
-          Method m = obj.getClass().getDeclaredMethod(nome, tiposVariaveis);
-          m.setAccessible(true);
-         return m.invoke(obj, parametros);
+
+          throw new NoSuchMethodException("Método " + nome + " não encontrado.");
+
       }
 
 }

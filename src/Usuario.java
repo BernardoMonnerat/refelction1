@@ -2,24 +2,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Usuario {
-
     private String nome;
     private Integer idade;
 
-    private static List<Usuario> minhaLista = new ArrayList<>();
 
-    public Usuario(){}
+    private static List<Object> minhaLista = new ArrayList<>();
+
+    public Usuario() {}
 
     public Usuario(String nome, Integer idade) {
         this.nome = nome;
         this.idade = idade;
     }
 
-    public void adicionarALista(Usuario obj) {
+    public void adicionarALista(Object obj) {
         minhaLista.add(obj);
-        System.out.println("Objeto adicionado à lista interna de " + this.nome);
     }
-    public List<Usuario> getMinhaLista() {
+
+    public List<Object> getMinhaLista() {
         return minhaLista;
     }
 
@@ -27,5 +27,6 @@ public class Usuario {
     public String toString() {
         return "Usuario{nome='" + nome + "', idade=" + idade + "}";
     }
+
 
 }
